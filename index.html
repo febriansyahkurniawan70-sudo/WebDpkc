@@ -1,0 +1,1103 @@
+
+    <!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BelajarKu — Platform Belajar Interaktif</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0d0f14;
+    --surface: #161921;
+    --surface2: #1e2230;
+    --accent: #f5c842;
+    --accent2: #e85d4a;
+    --accent3: #4ade80;
+    --accent4: #60a5fa;
+    --text: #f0ede6;
+    --muted: #7a8099;
+    --border: #2a2f3d;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* GRAIN OVERLAY */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 9999;
+    opacity: 0.4;
+  }
+
+  /* NAV */
+  nav {
+    position: fixed;
+    top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 1.2rem 3rem;
+    background: rgba(13,15,20,0.85);
+    backdrop-filter: blur(16px);
+    border-bottom: 1px solid var(--border);
+  }
+
+  .logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    font-weight: 900;
+    color: var(--accent);
+    letter-spacing: -0.02em;
+  }
+  .logo span { color: var(--text); }
+
+  nav ul {
+    display: flex;
+    gap: 2rem;
+    list-style: none;
+  }
+
+  nav ul a {
+    color: var(--muted);
+    text-decoration: none;
+    font-size: 0.9rem;
+    font-weight: 500;
+    transition: color 0.2s;
+  }
+  nav ul a:hover { color: var(--accent); }
+
+  /* HERO */
+  .hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 6rem 2rem 4rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(ellipse 60% 50% at 50% 40%, rgba(245,200,66,0.08) 0%, transparent 70%),
+      radial-gradient(ellipse 40% 40% at 80% 70%, rgba(96,165,250,0.06) 0%, transparent 60%);
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(245,200,66,0.1);
+    border: 1px solid rgba(245,200,66,0.3);
+    color: var(--accent);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.4rem 1rem;
+    border-radius: 999px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    margin-bottom: 2rem;
+    animation: fadeDown 0.6s ease forwards;
+  }
+
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(3rem, 8vw, 6.5rem);
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.03em;
+    max-width: 900px;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+
+  .hero h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+
+  .hero p {
+    font-size: 1.15rem;
+    color: var(--muted);
+    max-width: 540px;
+    line-height: 1.7;
+    margin-top: 1.5rem;
+    font-weight: 300;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+
+  .hero-cta {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2.5rem;
+    flex-wrap: wrap;
+    justify-content: center;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #0d0f14;
+    font-weight: 700;
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    letter-spacing: 0.01em;
+  }
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(245,200,66,0.3);
+  }
+
+  .btn-outline {
+    background: transparent;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 0.95rem;
+    padding: 0.85rem 2rem;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    cursor: pointer;
+    text-decoration: none;
+    transition: border-color 0.2s, background 0.2s;
+  }
+  .btn-outline:hover {
+    border-color: var(--accent);
+    background: rgba(245,200,66,0.05);
+  }
+
+  /* STATS */
+  .stats {
+    display: flex;
+    gap: 3rem;
+    margin-top: 4rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+
+  .stat { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem;
+    font-weight: 900;
+    color: var(--accent);
+  }
+  .stat-label { font-size: 0.82rem; color: var(--muted); margin-top: 0.2rem; }
+
+  /* SECTION */
+  section {
+    padding: 6rem 2rem;
+    max-width: 1200px;
+    margin: 0 auto;
+  }
+
+  .section-label {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 0.8rem;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 1rem;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 1rem;
+    max-width: 500px;
+    line-height: 1.7;
+  }
+
+  /* SUBJECT CARDS */
+  .subjects-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+    gap: 1.5rem;
+    margin-top: 3rem;
+  }
+
+  .subject-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    cursor: pointer;
+    transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+    position: relative;
+  }
+
+  .subject-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--card-color, var(--accent));
+    box-shadow: 0 16px 48px rgba(0,0,0,0.4);
+  }
+
+  .card-top {
+    padding: 2rem 2rem 1.5rem;
+    position: relative;
+  }
+
+  .card-icon {
+    width: 52px; height: 52px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+    background: rgba(255,255,255,0.06);
+  }
+
+  .card-tag {
+    font-size: 0.72rem;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--card-color, var(--accent));
+    margin-bottom: 0.5rem;
+  }
+
+  .card-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.6rem;
+  }
+
+  .card-desc {
+    font-size: 0.9rem;
+    color: var(--muted);
+    line-height: 1.6;
+  }
+
+  .card-bottom {
+    padding: 1.2rem 2rem;
+    border-top: 1px solid var(--border);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .card-meta {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.82rem;
+    color: var(--muted);
+  }
+
+  .card-meta span {
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+  }
+
+  .card-btn {
+    font-size: 0.82rem;
+    font-weight: 600;
+    color: var(--card-color, var(--accent));
+    cursor: pointer;
+    background: none;
+    border: none;
+    display: flex;
+    align-items: center;
+    gap: 0.3rem;
+    transition: gap 0.2s;
+  }
+  .card-btn:hover { gap: 0.6rem; }
+
+  /* MODAL / MATERI */
+  .modal-overlay {
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.75);
+    backdrop-filter: blur(8px);
+    z-index: 200;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 2rem;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s;
+  }
+
+  .modal-overlay.open {
+    opacity: 1;
+    pointer-events: all;
+  }
+
+  .modal {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 20px;
+    max-width: 760px;
+    width: 100%;
+    max-height: 85vh;
+    overflow-y: auto;
+    transform: translateY(20px);
+    transition: transform 0.3s;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+  }
+
+  .modal-overlay.open .modal {
+    transform: translateY(0);
+  }
+
+  .modal-header {
+    padding: 2rem 2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    position: sticky;
+    top: 0;
+    background: var(--surface);
+    z-index: 10;
+  }
+
+  .modal-close {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    width: 36px; height: 36px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 1rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background 0.2s;
+  }
+  .modal-close:hover { background: var(--border); }
+
+  .modal-body { padding: 2rem; }
+
+  .materi-section {
+    margin-bottom: 2rem;
+  }
+
+  .materi-section h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.8rem;
+    color: var(--accent);
+  }
+
+  .materi-section p {
+    font-size: 0.95rem;
+    color: #b0b8cc;
+    line-height: 1.8;
+    margin-bottom: 0.8rem;
+  }
+
+  .materi-section ul {
+    padding-left: 1.2rem;
+    color: #b0b8cc;
+    font-size: 0.95rem;
+    line-height: 1.9;
+  }
+
+  .materi-section ul li { margin-bottom: 0.3rem; }
+
+  .info-box {
+    background: var(--surface2);
+    border-left: 3px solid var(--card-color-modal, var(--accent));
+    border-radius: 0 8px 8px 0;
+    padding: 1rem 1.2rem;
+    margin: 1rem 0;
+    font-size: 0.9rem;
+    color: #b0b8cc;
+    line-height: 1.7;
+  }
+
+  .quiz-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    margin-top: 1.5rem;
+  }
+
+  .quiz-box h4 {
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 1rem;
+  }
+
+  .quiz-question {
+    font-size: 1rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+    line-height: 1.5;
+  }
+
+  .quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 0.6rem;
+  }
+
+  .quiz-opt {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 0.7rem 1rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+    transition: background 0.2s, border-color 0.2s;
+    text-align: left;
+    color: var(--text);
+  }
+
+  .quiz-opt:hover { background: var(--border); }
+  .quiz-opt.correct { background: rgba(74,222,128,0.15); border-color: #4ade80; color: #4ade80; }
+  .quiz-opt.wrong { background: rgba(232,93,74,0.15); border-color: var(--accent2); color: var(--accent2); }
+
+  .quiz-result {
+    margin-top: 1rem;
+    font-size: 0.9rem;
+    font-weight: 500;
+    min-height: 1.5rem;
+  }
+
+  /* PROGRESS */
+  .progress-section {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 2rem;
+    margin-top: 3rem;
+  }
+
+  .progress-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    margin-bottom: 1.5rem;
+  }
+
+  .progress-item {
+    margin-bottom: 1.2rem;
+  }
+
+  .progress-meta {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    margin-bottom: 0.4rem;
+    color: var(--muted);
+  }
+
+  .progress-bar {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    border-radius: 999px;
+    transition: width 1s ease;
+  }
+
+  /* TIPS */
+  .tips-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 1rem;
+    margin-top: 3rem;
+  }
+
+  .tip-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 1.5rem;
+    transition: border-color 0.2s;
+  }
+  .tip-card:hover { border-color: var(--accent); }
+
+  .tip-icon { font-size: 1.8rem; margin-bottom: 0.8rem; }
+  .tip-title { font-weight: 700; margin-bottom: 0.4rem; font-size: 0.95rem; }
+  .tip-text { font-size: 0.85rem; color: var(--muted); line-height: 1.6; }
+
+  /* FOOTER */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 3rem 2rem;
+    text-align: center;
+    color: var(--muted);
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--accent); }
+
+  /* ANIMATIONS */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeDown {
+    from { opacity: 0; transform: translateY(-12px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* SCROLLBAR */
+  ::-webkit-scrollbar { width: 6px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border); border-radius: 999px; }
+
+  @media (max-width: 640px) {
+    nav { padding: 1rem 1.5rem; }
+    nav ul { display: none; }
+    .hero h1 { font-size: 2.8rem; }
+    section { padding: 4rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="logo">Febri<span>Pinter</span></div>
+  <ul>
+    <li><a href="#materi">Materi</a></li>
+    <li><a href="#progress">Progress</a></li>
+    <li><a href="#tips">Tips Belajar</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-bg"></div>
+  <div class="badge">✦ Platform Belajar Gratis</div>
+  <h1>Belajar Lebih <em>Cerdas</em>,<br>Bukan Lebih Keras</h1><h1>Seperti Febri</h1>
+  <p>Akses berbagai materi pelajaran yang disusun secara terstruktur, interaktif, dan menyenangkan untuk semua jenjang.</p>
+  <div class="hero-cta">
+    <a href="#materi" class="btn-primary">Mulai Belajar →</a>
+    <a href="#tips" class="btn-outline">Tips Belajar</a>
+  </div>
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-num">6+</div>
+      <div class="stat-label">Mata Pelajaran</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">30+</div>
+      <div class="stat-label">Topik Materi</div>
+    </div>
+    <div class="stat">
+      <div class="stat-num">100%</div>
+      <div class="stat-label">Gratis</div>
+    </div>
+  </div>
+</div>
+
+<!-- MATERI SECTION -->
+<section id="materi">
+  <div class="reveal">
+    <div class="section-label">📚 Mata Pelajaran</div>
+    <h2 class="section-title">Pilih Materi<br>yang Ingin Dipelajari</h2>
+    <p class="section-desc">Dari Matematika hingga Sejarah, semua tersedia dengan penjelasan yang mudah dipahami.</p>
+  </div>
+
+  <div class="subjects-grid" id="subjectsGrid"></div>
+</section>
+
+<!-- PROGRESS -->
+<section id="progress" style="padding-top:0">
+  <div class="progress-section reveal">
+    <div class="section-label" style="margin-bottom:0.5rem">📊 Progress Belajar</div>
+    <div class="progress-title">Perjalanan Belajarmu</div>
+    <div id="progressList"></div>
+  </div>
+</section>
+
+<!-- TIPS -->
+<section id="tips">
+  <div class="reveal">
+    <div class="section-label">💡 Tips & Trik</div>
+    <h2 class="section-title">Cara Belajar<br>yang Efektif</h2>
+    <p class="section-desc">Terapkan strategi belajar ini untuk hasil yang lebih maksimal.</p>
+  </div>
+  <div class="tips-grid" id="tipsGrid"></div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p>Dibuat dengan ❤️ oleh <strong>BelajarKu</strong> — Platform Pendidikan Gratis untuk Semua</p>
+  <p style="margin-top:0.5rem; opacity:0.6;">© 2025 BelajarKu. Semua materi tersedia bebas untuk dipelajari.</p>
+</footer>
+
+<!-- MODAL -->
+<div class="modal-overlay" id="modalOverlay">
+  <div class="modal" id="modal">
+    <div class="modal-header">
+      <div>
+        <div class="card-tag" id="modalTag"></div>
+        <div class="section-title" style="font-size:1.5rem" id="modalTitle"></div>
+      </div>
+      <button class="modal-close" id="modalClose">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+const subjects = [
+  {
+    id: 'matematika',
+    icon: '🔢',
+    tag: 'Matematika',
+    title: 'Dasar Matematika',
+    desc: 'Operasi hitung, aljabar, geometri, dan logika matematika yang wajib dikuasai.',
+    topik: 5, durasi: '2 jam',
+    color: '#f5c842',
+    materi: {
+      sections: [
+        {
+          title: '1. Operasi Bilangan Bulat',
+          content: `Bilangan bulat adalah himpunan bilangan yang terdiri dari bilangan negatif, nol, dan positif. Operasi dasar yang perlu dikuasai meliputi penjumlahan, pengurangan, perkalian, dan pembagian.`,
+          list: ['Penjumlahan: 5 + (-3) = 2', 'Pengurangan: -4 - 6 = -10', 'Perkalian: (-3) × (-4) = 12 (negatif × negatif = positif)', 'Pembagian: -12 ÷ 4 = -3']
+        },
+        {
+          title: '2. Aljabar Dasar',
+          content: `Aljabar menggunakan huruf (variabel) untuk mewakili bilangan yang belum diketahui. Contoh persamaan linear: 2x + 5 = 11.`,
+          info: '💡 Tips: Selalu kerjakan operasi dalam kurung terlebih dahulu, lalu eksponen, kemudian perkalian/pembagian, dan terakhir penjumlahan/pengurangan (PEMDAS).'
+        },
+        {
+          title: '3. Geometri Dasar',
+          content: `Geometri mempelajari bentuk, ukuran, dan posisi bangun. Rumus penting:`,
+          list: ['Luas Persegi: s²', 'Luas Persegi Panjang: p × l', 'Luas Segitiga: ½ × a × t', 'Keliling Lingkaran: 2πr', 'Luas Lingkaran: πr²']
+        }
+      ],
+      quiz: {
+        question: 'Berapakah nilai x dari persamaan: 3x - 6 = 12?',
+        options: ['x = 4', 'x = 6', 'x = 2', 'x = 8'],
+        correct: 1
+      }
+    }
+  },
+  {
+    id: 'bahasa',
+    icon: '📖',
+    tag: 'Bahasa Indonesia',
+    title: 'Bahasa Indonesia',
+    desc: 'Tata bahasa, penulisan, membaca kritis, dan sastra Indonesia yang komprehensif.',
+    topik: 6, durasi: '1.5 jam',
+    color: '#4ade80',
+    materi: {
+      sections: [
+        {
+          title: '1. Struktur Kalimat',
+          content: `Kalimat yang baik dalam Bahasa Indonesia harus memiliki Subjek (S) dan Predikat (P). Struktur lengkap meliputi S-P-O-K (Subjek-Predikat-Objek-Keterangan).`,
+          list: ['Subjek: pelaku atau yang dibicarakan', 'Predikat: kata kerja atau keadaan', 'Objek: sasaran dari predikat', 'Keterangan: waktu, tempat, cara']
+        },
+        {
+          title: '2. Ejaan yang Disempurnakan (EYD)',
+          content: `EYD mengatur penulisan kata, tanda baca, dan huruf kapital. Beberapa aturan penting:`,
+          list: ['Huruf kapital digunakan di awal kalimat dan nama diri', 'Tanda koma digunakan untuk memisahkan anak kalimat', 'Penulisan "di" sebagai kata depan dipisah: di sekolah', 'Penulisan "di-" sebagai awalan disambung: ditulis'],
+          info: '⚠️ Perhatikan: "di" sebagai kata depan (menunjukkan tempat) ditulis terpisah, sedangkan "di-" sebagai prefiks ditulis sambung!'
+        },
+        {
+          title: '3. Jenis Paragraf',
+          content: `Paragraf dibedakan berdasarkan letak kalimat utamanya:`,
+          list: ['Deduktif: kalimat utama di awal paragraf', 'Induktif: kalimat utama di akhir paragraf', 'Campuran: kalimat utama di awal dan akhir', 'Naratif/Deskriptif: tanpa kalimat utama yang jelas']
+        }
+      ],
+      quiz: {
+        question: 'Manakah penulisan yang benar menurut EYD?',
+        options: ['Dia tinggal disekolah', 'Dia tinggal di sekolah', 'dia tinggal di Sekolah', 'Dia Tinggal Di Sekolah'],
+        correct: 1
+      }
+    }
+  },
+  {
+    id: 'ipa',
+    icon: '🔬',
+    tag: 'IPA',
+    title: 'Ilmu Pengetahuan Alam',
+    desc: 'Fisika, kimia, dan biologi dasar yang menjelaskan cara kerja alam semesta.',
+    topik: 8, durasi: '2.5 jam',
+    color: '#60a5fa',
+    materi: {
+      sections: [
+        {
+          title: '1. Sel — Unit Dasar Kehidupan',
+          content: `Sel adalah unit terkecil dari makhluk hidup. Ada dua jenis sel utama: sel prokariotik (tanpa inti sel, seperti bakteri) dan sel eukariotik (memiliki inti sel, seperti sel hewan dan tumbuhan).`,
+          list: ['Membran sel: pelindung dan pengatur zat masuk-keluar', 'Nukleus: pusat kendali sel (mengandung DNA)', 'Mitokondria: "pabrik energi" sel', 'Kloroplas: tempat fotosintesis (hanya pada sel tumbuhan)'],
+          info: '🔬 Fakta menarik: Tubuh manusia tersusun dari sekitar 37 triliun sel!'
+        },
+        {
+          title: '2. Hukum Newton',
+          content: `Isaac Newton merumuskan tiga hukum gerak yang menjadi dasar mekanika klasik:`,
+          list: [
+            'Hukum I (Inersia): Benda diam tetap diam, benda bergerak tetap bergerak lurus beraturan jika tidak ada gaya luar.',
+            'Hukum II: F = m × a (Gaya = massa × percepatan)',
+            'Hukum III (Aksi-Reaksi): Setiap aksi menghasilkan reaksi yang sama besar, berlawanan arah.'
+          ]
+        },
+        {
+          title: '3. Sistem Tata Surya',
+          content: `Tata Surya kita terdiri dari Matahari sebagai pusat dan 8 planet yang mengelilinginya. Urutan planet dari Matahari:`,
+          list: ['Merkurius — planet terkecil dan terdekat Matahari', 'Venus — planet terpanas (726°C)', 'Bumi — satu-satunya planet berpenghuni', 'Mars — planet merah', 'Jupiter — planet terbesar', 'Saturnus — memiliki cincin indah', 'Uranus — berotasi miring', 'Neptunus — planet terjauh']
+        }
+      ],
+      quiz: {
+        question: 'Organel sel yang berfungsi sebagai "pabrik energi" disebut…',
+        options: ['Nukleus', 'Ribosom', 'Mitokondria', 'Vakuola'],
+        correct: 2
+      }
+    }
+  },
+  {
+    id: 'ips',
+    icon: '🌍',
+    tag: 'IPS',
+    title: 'Ilmu Pengetahuan Sosial',
+    desc: 'Sejarah, geografi, ekonomi, dan sosiologi yang membentuk pemahaman sosial.',
+    topik: 7, durasi: '2 jam',
+    color: '#e85d4a',
+    materi: {
+      sections: [
+        {
+          title: '1. Peta dan Komponen-Komponennya',
+          content: `Peta adalah gambaran permukaan bumi pada bidang datar dengan menggunakan skala tertentu. Komponen peta (STANDAR) meliputi:`,
+          list: ['Judul peta', 'Skala peta (misalnya 1:100.000 artinya 1 cm = 1 km)', 'Legenda (keterangan simbol)', 'Arah mata angin', 'Garis koordinat (lintang & bujur)', 'Inset (peta kecil penjelas lokasi)'],
+          info: '📐 Skala 1:200.000 berarti 1 cm di peta = 200.000 cm = 2 km di lapangan nyata.'
+        },
+        {
+          title: '2. Peristiwa Proklamasi Kemerdekaan',
+          content: `Proklamasi kemerdekaan Indonesia dibacakan pada 17 Agustus 1945 oleh Ir. Soekarno dan Drs. Mohammad Hatta di Jalan Pegangsaan Timur No. 56, Jakarta. Peristiwa ini didahului oleh peristiwa Rengasdengklok (16 Agustus 1945).`,
+          list: ['Soekarno-Hatta menjadi Proklamator sekaligus Presiden dan Wakil Presiden pertama RI', 'Teks proklamasi diketik oleh Sayuti Melik', 'Bendera dijahit oleh Fatmawati']
+        },
+        {
+          title: '3. Konsep Permintaan dan Penawaran',
+          content: `Dalam ilmu ekonomi, harga barang ditentukan oleh interaksi permintaan (demand) dan penawaran (supply).`,
+          list: ['Jika permintaan naik & penawaran tetap → harga naik', 'Jika penawaran naik & permintaan tetap → harga turun', 'Titik keseimbangan (equilibrium) = pertemuan kurva permintaan dan penawaran']
+        }
+      ],
+      quiz: {
+        question: 'Proklamasi kemerdekaan Indonesia dibacakan pada tanggal…',
+        options: ['15 Agustus 1945', '16 Agustus 1945', '17 Agustus 1945', '18 Agustus 1945'],
+        correct: 2
+      }
+    }
+  },
+  {
+    id: 'inggris',
+    icon: '🌐',
+    tag: 'Bahasa Inggris',
+    title: 'English Grammar',
+    desc: 'Tenses, vocabulary, reading comprehension, dan percakapan sehari-hari.',
+    topik: 6, durasi: '2 jam',
+    color: '#a78bfa',
+    materi: {
+      sections: [
+        {
+          title: '1. Simple Tenses',
+          content: `Tenses adalah bentuk kata kerja yang menunjukkan waktu terjadinya suatu kejadian. Tiga simple tenses utama:`,
+          list: [
+            'Simple Present: I eat / She eats (kebiasaan/fakta umum)',
+            'Simple Past: I ate / She ate (kejadian di masa lalu)',
+            'Simple Future: I will eat / She will eat (rencana di masa depan)'
+          ],
+          info: '💬 Rumus Simple Present: Subject + V1 (untuk he/she/it tambahkan -s/-es)'
+        },
+        {
+          title: '2. Parts of Speech',
+          content: `Setiap kata dalam Bahasa Inggris memiliki peran (part of speech):`,
+          list: [
+            'Noun (kata benda): book, table, love',
+            'Verb (kata kerja): run, eat, think',
+            'Adjective (kata sifat): beautiful, big, fast',
+            'Adverb (kata keterangan): quickly, very, always',
+            'Pronoun (kata ganti): I, you, he, she, they'
+          ]
+        },
+        {
+          title: '3. Common Expressions',
+          content: `Ekspresi umum yang sering digunakan dalam percakapan sehari-hari:`,
+          list: [
+            '"How are you?" → "I\'m fine, thank you!"',
+            '"What\'s your name?" → "My name is..."',
+            '"Where are you from?" → "I\'m from Indonesia"',
+            '"Nice to meet you!" → "Nice to meet you too!"',
+            '"Could you help me?" → "Sure, of course!"'
+          ]
+        }
+      ],
+      quiz: {
+        question: 'Which sentence uses the correct Simple Present tense?',
+        options: ['She go to school every day.', 'She goes to school every day.', 'She going to school every day.', 'She went to school every day.'],
+        correct: 1
+      }
+    }
+  },
+  {
+    id: 'komputer',
+    icon: '💻',
+    tag: 'Teknologi Informasi',
+    title: 'Dasar Komputer & TIK',
+    desc: 'Hardware, software, internet, keamanan digital, dan literasi teknologi informasi.',
+    topik: 5, durasi: '1.5 jam',
+    color: '#fb923c',
+    materi: {
+      sections: [
+        {
+          title: '1. Komponen Komputer',
+          content: `Komputer terdiri dari dua komponen utama: hardware (perangkat keras) dan software (perangkat lunak).`,
+          list: [
+            'CPU (Central Processing Unit): otak komputer yang memproses instruksi',
+            'RAM (Random Access Memory): memori sementara saat komputer bekerja',
+            'ROM (Read Only Memory): memori permanen yang tidak bisa diubah',
+            'Hard Disk/SSD: penyimpanan data permanen',
+            'GPU: memproses grafis dan tampilan visual'
+          ],
+          info: '⚡ Semakin besar RAM, semakin banyak program yang bisa dijalankan secara bersamaan!'
+        },
+        {
+          title: '2. Cara Kerja Internet',
+          content: `Internet adalah jaringan komputer global yang saling terhubung menggunakan protokol TCP/IP. Saat kamu membuka website:`,
+          list: [
+            'Browser mengirim permintaan (HTTP Request) ke server',
+            'DNS mengubah nama domain (google.com) menjadi alamat IP',
+            'Server merespons dan mengirimkan data (HTML, CSS, JS)',
+            'Browser menampilkan halaman web kepada pengguna'
+          ]
+        },
+        {
+          title: '3. Keamanan Digital',
+          content: `Penting untuk menjaga keamanan data di dunia digital. Tips keamanan online:`,
+          list: [
+            'Gunakan password yang kuat (minimal 12 karakter, kombinasi huruf+angka+simbol)',
+            'Aktifkan autentikasi dua faktor (2FA)',
+            'Jangan klik tautan mencurigakan (phishing)',
+            'Perbarui sistem operasi dan aplikasi secara rutin',
+            'Backup data secara berkala'
+          ]
+        }
+      ],
+      quiz: {
+        question: 'Komponen komputer yang berfungsi sebagai "otak" untuk memproses instruksi disebut…',
+        options: ['RAM', 'Hard Disk', 'CPU', 'GPU'],
+        correct: 2
+      }
+    }
+  }
+];
+
+const tips = [
+  { icon: '🧠', title: 'Teknik Pomodoro', text: 'Belajar 25 menit, istirahat 5 menit. Ulangi 4 kali, lalu istirahat panjang 20-30 menit.' },
+  { icon: '✍️', title: 'Active Recall', text: 'Setelah membaca, tutup buku dan coba ingat kembali apa yang sudah dipelajari tanpa melihat catatan.' },
+  { icon: '🗂️', title: 'Mind Mapping', text: 'Buat peta konsep untuk menghubungkan ide-ide utama. Ini membantu memori jangka panjang.' },
+  { icon: '😴', title: 'Tidur Cukup', text: 'Tidur 7-9 jam penting untuk konsolidasi memori. Belajar sebelum tidur sangat efektif.' },
+  { icon: '🔄', title: 'Spaced Repetition', text: 'Ulang materi dengan interval yang semakin panjang: 1 hari, 3 hari, 1 minggu, 2 minggu.' },
+  { icon: '👥', title: 'Belajar Bersama', text: 'Diskusi dan mengajar teman adalah cara terbaik untuk memperdalam pemahaman materi.' },
+  { icon: '📵', title: 'Kurangi Distraksi', text: 'Matikan notifikasi HP saat belajar. Gunakan mode fokus atau letakkan HP di ruangan lain.' },
+  { icon: '🎯', title: 'Tetapkan Target', text: 'Buat target belajar yang spesifik, misalnya "hari ini saya akan kuasai bab 3 matematika".' }
+];
+
+// RENDER SUBJECTS
+const grid = document.getElementById('subjectsGrid');
+subjects.forEach((s, i) => {
+  const card = document.createElement('div');
+  card.className = 'subject-card reveal';
+  card.style.cssText = `--card-color: ${s.color}; animation-delay: ${i * 0.05}s`;
+  card.innerHTML = `
+    <div class="card-top">
+      <div class="card-icon">${s.icon}</div>
+      <div class="card-tag">${s.tag}</div>
+      <div class="card-title">${s.title}</div>
+      <div class="card-desc">${s.desc}</div>
+    </div>
+    <div class="card-bottom">
+      <div class="card-meta">
+        <span>📝 ${s.topik} topik</span>
+        <span>⏱ ${s.durasi}</span>
+      </div>
+      <button class="card-btn" style="color:${s.color}">Pelajari →</button>
+    </div>
+  `;
+  card.addEventListener('click', () => openModal(s));
+  grid.appendChild(card);
+});
+
+// RENDER PROGRESS
+const progList = document.getElementById('progressList');
+const progressData = [
+  { label: 'Matematika', pct: 75, color: '#f5c842' },
+  { label: 'Bahasa Indonesia', pct: 60, color: '#4ade80' },
+  { label: 'IPA', pct: 45, color: '#60a5fa' },
+  { label: 'IPS', pct: 30, color: '#e85d4a' },
+  { label: 'Bahasa Inggris', pct: 55, color: '#a78bfa' },
+  { label: 'TIK', pct: 80, color: '#fb923c' },
+];
+progressData.forEach(p => {
+  progList.innerHTML += `
+    <div class="progress-item">
+      <div class="progress-meta">
+        <span>${p.label}</span>
+        <span>${p.pct}%</span>
+      </div>
+      <div class="progress-bar">
+        <div class="progress-fill" style="width:0%; background:${p.color}" data-width="${p.pct}%"></div>
+      </div>
+    </div>
+  `;
+});
+
+// RENDER TIPS
+const tipsGrid = document.getElementById('tipsGrid');
+tips.forEach(t => {
+  tipsGrid.innerHTML += `
+    <div class="tip-card reveal">
+      <div class="tip-icon">${t.icon}</div>
+      <div class="tip-title">${t.title}</div>
+      <div class="tip-text">${t.text}</div>
+    </div>
+  `;
+});
+
+// MODAL
+function openModal(subject) {
+  document.getElementById('modalTag').textContent = subject.tag;
+  document.getElementById('modalTitle').textContent = subject.title;
+  document.getElementById('modal').style.setProperty('--card-color-modal', subject.color);
+
+  let html = '';
+  subject.materi.sections.forEach(sec => {
+    html += `<div class="materi-section">
+      <h3>${sec.title}</h3>
+      <p>${sec.content}</p>`;
+    if (sec.list) {
+      html += '<ul>' + sec.list.map(i => `<li>${i}</li>`).join('') + '</ul>';
+    }
+    if (sec.info) {
+      html += `<div class="info-box" style="border-color:${subject.color}">${sec.info}</div>`;
+    }
+    html += '</div>';
+  });
+
+  // QUIZ
+  const q = subject.materi.quiz;
+  html += `
+    <div class="quiz-box">
+      <h4>🧩 Mini Quiz</h4>
+      <div class="quiz-question">${q.question}</div>
+      <div class="quiz-options">
+        ${q.options.map((opt, i) => `<button class="quiz-opt" onclick="answerQuiz(this, ${i}, ${q.correct})">${opt}</button>`).join('')}
+      </div>
+      <div class="quiz-result" id="quizResult"></div>
+    </div>
+  `;
+
+  document.getElementById('modalBody').innerHTML = html;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+
+window.answerQuiz = function(btn, idx, correct) {
+  const opts = btn.parentElement.querySelectorAll('.quiz-opt');
+  opts.forEach(o => o.disabled = true);
+  const result = document.getElementById('quizResult');
+  if (idx === correct) {
+    btn.classList.add('correct');
+    result.innerHTML = '<span style="color:#4ade80">✅ Benar! Bagus sekali!</span>';
+  } else {
+    btn.classList.add('wrong');
+    opts[correct].classList.add('correct');
+    result.innerHTML = '<span style="color:#e85d4a">❌ Kurang tepat. Jawaban yang benar sudah ditandai hijau.</span>';
+  }
+};
+
+document.getElementById('modalClose').addEventListener('click', closeModal);
+document.getElementById('modalOverlay').addEventListener('click', e => {
+  if (e.target === e.currentTarget) closeModal();
+});
+
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+// REVEAL ON SCROLL
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(el => {
+    if (el.isIntersecting) {
+      el.target.classList.add('visible');
+      // Animate progress bars
+      el.target.querySelectorAll('.progress-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  });
+}, { threshold: 0.1 });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// Also observe progress section
+const progressSection = document.querySelector('.progress-section');
+if (progressSection) {
+  const progObserver = new IntersectionObserver((entries) => {
+    if (entries[0].isIntersecting) {
+      document.querySelectorAll('.progress-fill').forEach(bar => {
+        bar.style.width = bar.dataset.width;
+      });
+    }
+  }, { threshold: 0.3 });
+  progObserver.observe(progressSection);
+}
+</script>
+</body>
+</html>
+</body>
